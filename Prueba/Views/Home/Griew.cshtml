@@ -1,0 +1,29 @@
+@model List<Prueba.Models.Alumno>
+
+@{
+    ViewBag.Title = "Griew";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Cuadro de Alumnos</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido Paterno</th>
+            <th>Apellido Materno</th>
+            <th>Matricula</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Nombre</td>
+            <td>@a.ApellidoPaterno</td>
+            <td>@a.ApellidoMaterno</td>
+            <td>@a.Matricula</td>
+        </tr>
+    }
+    </tbody>
+</table>

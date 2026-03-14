@@ -1,0 +1,94 @@
+﻿@{
+    ViewBag.Title = "ListaP";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/Styles/estilos.css" />
+
+<script>
+    function validarSoloNumeros(event) {
+        var key = event.key;
+        if (!/[0-9.]/.test(key) && key !== 'Backspace' && key !== 'Delete' && key !== 'ArrowLeft' && key !== 'ArrowRight') {
+            event.preventDefault();
+        }
+    }
+</script>
+
+<h2>Tabla de Productos</h2>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div>
+            <div>
+                <h5 class="mb-0">Agregar Nuevo Producto</h5>
+            </div>
+            <div>
+                @using (Html.BeginForm("Listap", "Producto", FormMethod.Post))
+                {
+                    <div>
+                        <label for="ID">ID</label>
+                        <input type="text" ID="ID" name="ID" placeholder="ID" required onkeypress="validarSoloNumeros(event)" />
+                    </div>
+
+                    <div>
+                        <label for="Producto">Producto</label>
+                        <input type="text" id="Producto" name="Producto" placeholder="Producto" required />
+                    </div>
+
+                    <div>
+                        <label for="Categoria">Categoria</label>
+                        <input type="text" id="Categoria" name="Categoria" placeholder="Categoria" required />
+                    </div>
+
+                    <div>
+                        <label for="descripcion">Descripcion</label>
+                        <input type="text" id="Descripcion" name="Descripcion" placeholder="Descripcion" required />
+                    </div>
+
+                    <div>
+                        <label for="Precio">Precio</label>
+                        <input type="text" id="Precio" name="Precio" placeholder="Precio" required onkeypress="validarSoloNumeros(event)" />
+                    </div>
+
+                    <div>
+                        <button type="submit">Agregar Producto</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<h2>Lista de Productos Electronicos</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Categoria</th>
+        <th>Descripcion</th>
+        <th>Precio</th>
+        <th>Acción</th>
+    </tr>
+
+    @foreach (var p in ViewBag.Productos)
+    {
+        <tr>
+            <td>@p[0]</td>
+            <td>@p[1]</td>
+            <td>@p[2]</td>
+            <td>@p[3]</td>
+            <td>@p[4]</td>
+            <td style="text-align: center;">
+                <form method="post" action="@Url.Action("EliminarProducto", "Producto")" style="display:inline;">
+                    <input type="hidden" name="ID" value="@p[0]" />
+                    <button type="submit" style="background: none; border: none; cursor: pointer;" onclick="return confirm('¿Está seguro  mi pa?');">
+                        <img src="~/Content/delete-icon.svg" alt="Eliminar" style="width: 48px; height: 48px;" />
+                    </button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

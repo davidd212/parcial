@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "Lista de Alumnos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Registro de Alumnos 6to Semestre</h2>
+
+<div class="contenedor-formulario">
+    <form action="/Home/Agregar" method="post">
+
+        <div class="fila">
+            <div class="campo">
+                <label>Matrícula:</label>
+                <input type="text" name="matricula" required />
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="campo">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" required />
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="campo">
+                <label>Apellido Paterno:</label>
+                <input type="text" name="paterno" required />
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="campo">
+                <label>Apellido Materno:</label>
+                <input type="text" name="materno" />
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="campo">
+                <label>Carrera:</label>
+                <input type="text" name="Carrera" required />
+            </div>
+        </div>
+
+        <div class="fila">
+            <button type="submit">Agregar Alumno</button>
+        </div>
+
+    </form>
+</div>
+
+<hr />
+
+<h2>Lista 6to semestre</h2>
+
+<table border="1" cellpadding="5" style="width:100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>Matrícula</th>
+            <th>Nombre</th>
+            <th>Apellido P</th>
+            <th>Apellido M</th>
+            <th>Carrera</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var alumno in Model)
+            {
+                <tr>
+                    <td>@alumno[0]</td>
+                    <td>@alumno[1]</td>
+                    <td>@alumno[2]</td>
+                    <td>@alumno[3]</td>
+                    <td>@alumno[4]</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" style="text-align:center;">No hay alumnos registrados.</td>
+            </tr>
+        }
+    </tbody>
+</table>
